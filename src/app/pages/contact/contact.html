@@ -1,1 +1,140 @@
-<p>contact works!</p>
+<section class="py-5">
+  <div class="container">
+    <div class="row">
+
+      <!-- Contact Form -->
+      <div class="col-md-8">
+        <h2 class="mb-4">Get In Touch</h2>
+
+        <form #contactForm="ngForm" (ngSubmit)="submitInquiry()">
+
+          <!-- Name: letters and spaces only -->
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input
+              [(ngModel)]="formData.name"
+              #nameField="ngModel"
+              name="name"
+              type="text"
+              class="form-control"
+              required
+              pattern="^[a-zA-Z\s]+$"
+              minlength="2"
+            />
+            @if (nameField.invalid && nameField.touched) {
+              <small class="text-danger">
+                @if (nameField.errors?.['required']) { Name is required. }
+                @else if (nameField.errors?.['pattern']) { Name can only contain letters. }
+                @else if (nameField.errors?.['minlength']) { Name must be at least 2 characters. }
+              </small>
+            }
+          </div>
+
+          <!-- Email: must be valid format -->
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input
+              [(ngModel)]="formData.email"
+              #emailField="ngModel"
+              name="email"
+              type="email"
+              class="form-control"
+              required
+              pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+            />
+            @if (emailField.invalid && emailField.touched) {
+              <small class="text-danger">
+                @if (emailField.errors?.['required']) { Email is required. }
+                @else if (emailField.errors?.['pattern']) { Please enter a valid email (e.g. name&#64;email.com). }
+              </small>
+            }
+          </div>
+
+          <!-- Phone: digits, dashes, parentheses, spaces -->
+          <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input
+              [(ngModel)]="formData.phone"
+              #phoneField="ngModel"
+              name="phone"
+              type="tel"
+              class="form-control"
+              required
+              pattern="^[\d\s\-\(\)\+]{7,15}$"
+            />
+            @if (phoneField.invalid && phoneField.touched) {
+              <small class="text-danger">
+                @if (phoneField.errors?.['required']) { Phone number is required. }
+                @else if (phoneField.errors?.['pattern']) { Please enter a valid phone number. }
+              </small>
+            }
+          </div>
+
+          <!-- Source dropdown -->
+          <div class="mb-3">
+            <label class="form-label">What are you looking for?</label>
+            <select [(ngModel)]="formData.source" name="source" class="form-select" required>
+              <option value="contact_form">General Inquiry</option>
+              <option value="consultation_request">Consultation Request</option>
+            </select>
+          </div>
+
+          <!-- Message -->
+          <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea
+              [(ngModel)]="formData.message"
+              #messageField="ngModel"
+              name="message"
+              class="form-control"
+              rows="5"
+              required
+              minlength="10"
+            ></textarea>
+            @if (messageField.invalid && messageField.touched) {
+              <small class="text-danger">
+                @if (messageField.errors?.['required']) { Message is required. }
+                @else if (messageField.errors?.['minlength']) { Message must be at least 10 characters. }
+              </small>
+            }
+          </div>
+
+          <button type="submit" class="btn btn-dark btn-lg" [disabled]="isSubmitting || isSubmitted || !contactForm.valid">
+            {{ isSubmitting ? 'Sending...' : isSubmitted ? 'Sent!' : 'Send Message' }}
+          </button>
+        </form>
+
+        @if (successMessage) {
+          <div class="alert alert-success mt-3">{{ successMessage }}</div>
+        }
+
+        @if (errorMessage) {
+          <div class="alert alert-danger mt-3">{{ errorMessage }}</div>
+        }
+      </div>
+
+      <!-- Contact Info Sidebar -->
+      <div class="col-md-4">
+        <div class="ps-md-4">
+          <h4 class="mb-4">Contact Info</h4>
+
+          <div class="mb-3">
+            <h6>Email</h6>
+            <p class="text-muted">hello&#64;interiorstudio.com</p>
+          </div>
+
+          <div class="mb-3">
+            <h6>Phone</h6>
+            <p class="text-muted">(555) 123-4567</p>
+          </div>
+
+          <div class="mb-3">
+            <h6>Hours</h6>
+            <p class="text-muted">Mon - Fri: 9am - 6pm</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
