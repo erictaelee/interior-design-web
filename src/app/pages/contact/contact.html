@@ -99,17 +99,17 @@
             }
           </div>
 
-          <button type="submit" class="btn btn-dark btn-lg" [disabled]="isSubmitting || isSubmitted || !contactForm.valid">
-            {{ isSubmitting ? 'Sending...' : isSubmitted ? 'Sent!' : 'Send Message' }}
+          <button type="submit" class="btn btn-dark btn-lg" [disabled]="isSubmitting() || isSubmitted() || !contactForm.valid">
+            {{ isSubmitting() ? 'Sending...' : isSubmitted() ? 'Sent!' : 'Send Message' }}
           </button>
         </form>
 
-        @if (successMessage) {
-          <div class="alert alert-success mt-3">{{ successMessage }}</div>
+        @if (successMessage()) {
+          <div class="alert alert-success mt-3">{{ successMessage() }}</div>
         }
 
-        @if (errorMessage) {
-          <div class="alert alert-danger mt-3">{{ errorMessage }}</div>
+        @if (errorMessage()) {
+          <div class="alert alert-danger mt-3">{{ errorMessage() }}</div>
         }
       </div>
 

@@ -1,0 +1,175 @@
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+
+        <h2 class="mb-4 text-center">Create an Account</h2>
+        <p class="text-muted text-center mb-4">Sign up to access exclusive design guides, detailed project breakdowns, and more.</p>
+
+        <form #signupForm="ngForm" (ngSubmit)="submitSignup()">
+
+          <!-- First & Last Name (side by side) -->
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">First Name</label>
+              <input
+                [(ngModel)]="formData.firstName"
+                #firstNameField="ngModel"
+                name="firstName"
+                type="text"
+                class="form-control"
+                required
+                pattern="^[a-zA-Z]+$"
+              />
+              @if (firstNameField.invalid && firstNameField.touched) {
+                <small class="text-danger">
+                  @if (firstNameField.errors?.['required']) { First name is required. }
+                  @else if (firstNameField.errors?.['pattern']) { Letters only. }
+                </small>
+              }
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Last Name</label>
+              <input
+                [(ngModel)]="formData.lastName"
+                #lastNameField="ngModel"
+                name="lastName"
+                type="text"
+                class="form-control"
+                required
+                pattern="^[a-zA-Z]+$"
+              />
+              @if (lastNameField.invalid && lastNameField.touched) {
+                <small class="text-danger">
+                  @if (lastNameField.errors?.['required']) { Last name is required. }
+                  @else if (lastNameField.errors?.['pattern']) { Letters only. }
+                </small>
+              }
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input
+              [(ngModel)]="formData.email"
+              #emailField="ngModel"
+              name="email"
+              type="email"
+              class="form-control"
+              required
+              pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+            />
+            @if (emailField.invalid && emailField.touched) {
+              <small class="text-danger">
+                @if (emailField.errors?.['required']) { Email is required. }
+                @else if (emailField.errors?.['pattern']) { Please enter a valid email. }
+              </small>
+            }
+          </div>
+
+          <!-- Phone -->
+          <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input
+              [(ngModel)]="formData.phone"
+              #phoneField="ngModel"
+              name="phone"
+              type="tel"
+              class="form-control"
+              required
+              pattern="^[\d\s\-\(\)\+]{7,15}$"
+            />
+            @if (phoneField.invalid && phoneField.touched) {
+              <small class="text-danger">
+                @if (phoneField.errors?.['required']) { Phone number is required. }
+                @else if (phoneField.errors?.['pattern']) { Please enter a valid phone number. }
+              </small>
+            }
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input
+              [(ngModel)]="formData.password"
+              #passwordField="ngModel"
+              name="password"
+              type="password"
+              class="form-control"
+              required
+              minlength="6"
+            />
+            @if (passwordField.invalid && passwordField.touched) {
+              <small class="text-danger">
+                @if (passwordField.errors?.['required']) { Password is required. }
+                @else if (passwordField.errors?.['minlength']) { Must be at least 6 characters. }
+              </small>
+            }
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="mb-3">
+            <label class="form-label">Confirm Password</label>
+            <input
+              [(ngModel)]="formData.confirmPassword"
+              #confirmField="ngModel"
+              name="confirmPassword"
+              type="password"
+              class="form-control"
+              required
+            />
+            @if (confirmField.touched && formData.password !== formData.confirmPassword) {
+              <small class="text-danger">Passwords do not match.</small>
+            }
+          </div>
+
+          <!-- Budget -->
+          <div class="mb-3">
+            <label class="form-label">Budget</label>
+            <select [(ngModel)]="formData.budget" name="budget" class="form-select">
+              <option value="" disabled>Select your budget range</option>
+              <option value="under_5k">Under $5,000</option>
+              <option value="five_to_15k">$5,000 - $15,000</option>
+              <option value="fifteen_to_30k">$15,000 - $30,000</option>
+              <option value="thirty_to_50k">$30,000 - $50,000</option>
+              <option value="fifty_plus">$50,000+</option>
+            </select>
+          </div>
+
+          <!-- Status -->
+          <div class="mb-3">
+            <label class="form-label">Where are you in your design journey?</label>
+            <select [(ngModel)]="formData.status" name="status" class="form-select" required>
+              <option value="" disabled>Select your status</option>
+              <option value="actively_looking">Actively looking to redesign</option>
+              <option value="planning">Planning for the future</option>
+              <option value="browsing">Just browsing</option>
+            </select>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-dark btn-lg w-100 mt-3"
+            [disabled]="isSubmitting() || isSubmitted() || !signupForm.valid || formData.password !== formData.confirmPassword"
+          >
+            {{ isSubmitting() ? 'Creating Account...' : isSubmitted() ? 'Account Created!' : 'Sign Up' }}
+          </button>
+        </form>
+
+        @if (successMessage()) {
+          <div class="alert alert-success mt-3">{{ successMessage() }}</div>
+        }
+
+        @if (errorMessage()) {
+          <div class="alert alert-danger mt-3">{{ errorMessage() }}</div>
+        }
+
+        <p class="text-center mt-3">
+          Already have an account? <a href="/login">Log In</a>
+        </p>
+
+      </div>
+    </div>
+  </div>
+</section>
