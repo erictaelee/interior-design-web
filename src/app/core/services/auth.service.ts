@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, computed, signal } from "@angular/core";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -10,39 +10,48 @@ import { auth } from "../firebase.config";
 
 @Injectable({ providedIn: "root" })
 export class AuthService {
-  currentUser: User | null = null;
+  // Private writable signals — only this service can change them.
+  private readonly _currentUser = signal<User | null>(null);
+  private readonly _isAuthReady = signal(false);
+
+  /** The signed-in Firebase user, or null. Read-only to the rest of the app. */
+  readonly currentUser = this._currentUser.asReadonly();
+
+  /**
+   * False until Firebase has restored the session from browser storage.
+   * On a page load, currentUser is briefly null even for a logged-in user —
+   * templates should wait on this to avoid flashing "Log In".
+   */
+  readonly isAuthReady = this._isAuthReady.asReadonly();
+
+  /** Derived from currentUser — recomputes automatically when it changes. */
+  readonly isLoggedIn = computed(() => this._currentUser() !== null);
 
   constructor() {
-    // Listen for auth state changes (logged in / logged out)
-    // This runs automatically when the app starts
+    // Fires once on startup after Firebase checks stored credentials,
+    // then again on every login and logout.
     onAuthStateChanged(auth, (user) => {
-      this.currentUser = user;
+      this._currentUser.set(user);
+      this._isAuthReady.set(true);
     });
   }
 
-  // Create a new account — returns the Firebase user (which has the UID)
   signUp(email: string, password: string) {
     return createUserWithEmailAndPassword(auth, email, password);
   }
 
-  // Log in with existing account
   login(email: string, password: string) {
     return signInWithEmailAndPassword(auth, email, password);
   }
 
-  // Log out
   logout() {
     return signOut(auth);
   }
 
-  // Get the Firebase token (to send with API requests)
+  /** The JWT to send in the Authorization header on API requests. */
   async getToken(): Promise<string | null> {
-    if (!this.currentUser) return null;
-    return this.currentUser.getIdToken();
-  }
-
-  // Check if user is logged in
-  isLoggedIn(): boolean {
-    return this.currentUser !== null;
+    const user = this._currentUser();
+    if (!user) return null;
+    return user.getIdToken();
   }
 }

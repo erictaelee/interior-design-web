@@ -1,12 +1,13 @@
 import { Component, inject, signal } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { FormsModule } from "@angular/forms";
+import { RouterLink } from "@angular/router";
 import { firstValueFrom } from "rxjs";
 import { AuthService } from "../../core/services/auth.service";
 
 @Component({
   selector: "app-signup",
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: "./signup.html",
   styleUrl: "./signup.scss",
 })

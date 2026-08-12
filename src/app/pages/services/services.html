@@ -1,0 +1,78 @@
+<!-- PAGE HEADER -->
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h1 class="fw-bold">Our Services</h1>
+    <p class="lead text-muted mb-0">Whether you need a full redesign or just a second opinion, there's a fit.</p>
+  </div>
+</section>
+
+<!-- SERVICE DETAIL CARDS -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      @for (service of services; track service.title) {
+        <div class="col-md-6">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4">
+              <div class="display-6 mb-3">{{ service.icon }}</div>
+              <h4 class="card-title">{{ service.title }}</h4>
+              <p class="text-muted">{{ service.description }}</p>
+
+              <h6 class="mt-4 mb-2">What's included</h6>
+              <ul class="text-muted">
+                @for (item of service.includes; track item) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+
+              <p class="fw-bold mt-3 mb-0">{{ service.priceRange }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <p class="text-center text-muted mt-4 mb-0">
+      Every project is different — reach out for an exact quote.
+    </p>
+  </div>
+</section>
+
+<!-- FAQ ACCORDION -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Frequently Asked Questions</h2>
+
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        @for (faq of faqs; track faq.question; let i = $index) {
+          <div class="card border-0 shadow-sm mb-3">
+            <button
+              class="btn text-start w-100 p-3 d-flex justify-content-between align-items-center"
+              (click)="toggleFaq(i)"
+              [attr.aria-expanded]="openFaq() === i"
+            >
+              <span class="fw-bold">{{ faq.question }}</span>
+              <span class="text-muted">{{ openFaq() === i ? '−' : '+' }}</span>
+            </button>
+
+            @if (openFaq() === i) {
+              <div class="px-3 pb-3">
+                <p class="text-muted mb-0">{{ faq.answer }}</p>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 bg-dark text-white text-center">
+  <div class="container">
+    <h2 class="mb-3">Not sure which service you need?</h2>
+    <p class="lead mb-4">Tell us about your space and we'll point you in the right direction.</p>
+    <a routerLink="/contact" class="btn btn-light btn-lg">Get In Touch</a>
+  </div>
+</section>

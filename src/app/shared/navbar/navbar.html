@@ -2,41 +2,50 @@
   <div class="container">
 
     <!-- Brand / Logo -->
-    <a class="navbar-brand fw-bold" href="/">InteriorStudio</a>
+    <a class="navbar-brand fw-bold" routerLink="/">InteriorStudio</a>
 
     <!-- Hamburger button (shows on mobile when screen is small) -->
-    <button
-      class="navbar-toggler"
-      type="button"
-      (click)="isMenuOpen = !isMenuOpen"
-    >
+    <button class="navbar-toggler" type="button" (click)="toggleMenu()">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <!-- Collapsible menu -->
-    <div class="collapse navbar-collapse" [class.show]="isMenuOpen">
+    <div class="collapse navbar-collapse" [class.show]="isMenuOpen()">
 
       <!-- Nav links (left side) -->
       <ul class="navbar-nav me-auto">
         <li class="nav-item">
-          <a class="nav-link" href="/portfolio">Portfolio</a>
+          <a class="nav-link" routerLink="/portfolio" routerLinkActive="active">Portfolio</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="/services">Services</a>
+          <a class="nav-link" routerLink="/services" routerLinkActive="active">Services</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="/about">About</a>
+          <a class="nav-link" routerLink="/about" routerLinkActive="active">About</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="/contact">Contact</a>
+          <a class="nav-link" routerLink="/contact" routerLinkActive="active">Contact</a>
         </li>
       </ul>
 
-      <!-- Auth buttons (right side) -->
-      <div class="d-flex gap-2">
-        <a class="btn btn-outline-dark" href="/login">Log In</a>
-        <a class="btn btn-dark" href="/signup">Sign Up</a>
-      </div>
+      <!--
+        Auth area (right side).
+        Render nothing until Firebase has restored the session, otherwise a
+        logged-in user sees "Log In" flash for a moment on every page load.
+      -->
+      @if (isAuthReady()) {
+        @if (isLoggedIn()) {
+          <div class="d-flex align-items-center gap-3">
+            <span class="text-muted">Hi, {{ displayName() }}</span>
+            <button class="btn btn-outline-dark" (click)="logout()">Log Out</button>
+          </div>
+        } @else {
+          <div class="d-flex gap-2">
+            <a class="btn btn-outline-dark" routerLink="/login">Log In</a>
+            <a class="btn btn-dark" routerLink="/signup">Sign Up</a>
+          </div>
+        }
+      }
 
     </div>
   </div>

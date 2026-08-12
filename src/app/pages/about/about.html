@@ -1,0 +1,57 @@
+<!-- PAGE HEADER -->
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h1 class="fw-bold">About</h1>
+    <p class="lead text-muted mb-0">The person behind the work.</p>
+  </div>
+</section>
+
+<!-- BIO -->
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <div class="col-md-5">
+        <!-- TODO: swap in a real photo -->
+        <div class="bg-light rounded d-flex align-items-center justify-content-center" style="aspect-ratio: 3 / 4;">
+          <span class="text-muted">Photo</span>
+        </div>
+      </div>
+
+      <div class="col-md-7">
+        <h2 class="mb-3">Hi, I'm [Your Name]</h2>
+        <p class="text-muted">
+          [Placeholder — replace with your real bio. A few paragraphs on how you got into interior
+          design, what kinds of spaces you most enjoy working on, and what a client can expect from
+          working with you.]
+        </p>
+        <p class="text-muted">
+          [Second paragraph — this is a good place for any relevant background, training, or the
+          moment you decided to do this professionally.]
+        </p>
+
+        <a routerLink="/contact" class="btn btn-dark mt-3">Work With Me</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN PHILOSOPHY -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">How I Work</h2>
+    <div class="row g-4">
+      @for (principle of principles; track principle.title) {
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title">{{ principle.title }}</h5>
+              <p class="card-text text-muted">{{ principle.description }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
